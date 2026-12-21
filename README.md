@@ -23,3 +23,10 @@ Email alerts are not enabled yet. Add an approved transactional email provider b
 - Review privacy and terms for the real legal entity and jurisdictions.
 - Add durable rate limiting / anti-abuse protection if traffic warrants it.
 - Set a retention and backup process; verify Blob billing and usage limits.
+
+
+## Automation Vault
+The reusable playbooks, prompts, onboarding checklist and Nexora n8n connection plan are in [VAULT/README.md](VAULT/README.md).
+
+## Website-to-n8n forwarding
+The website API saves the enquiry to private Vercel Blob first. It can then forward to the dedicated Nexora n8n workflow when `NEXORA_N8N_WEBHOOK_URL` is configured. A failed n8n request does not discard the saved lead.
