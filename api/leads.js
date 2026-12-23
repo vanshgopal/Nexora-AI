@@ -21,7 +21,7 @@ export default async function handler(req, res) {
   if (typeof data.website === 'string' && data.website.trim()) return res.status(200).json({ ok: true });
 
   const clean = (value, max) => typeof value === 'string'
-    ? value.trim().replace(/[\\u0000-\\u001f\\u007f]/g, '').slice(0, max)
+    ? value.trim().replace(/[\u0000-\u001f\u007f]/g, '').slice(0, max)
     : '';
   const name = clean(data.name, 80);
   const email = clean(data.email, 254).toLowerCase();
@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   const service = clean(data.service, 80);
   const message = clean(data.message, 3000);
 
-  if (name.length < 2 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !service || message.length < 10) {
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !service || message.length < 10) {
     return res.status(400).json({ error: 'Please check the required fields.' });
   }
   if (data.consent !== 'on' && data.consent !== true) return res.status(400).json({ error: 'Please confirm consent.' });
